@@ -61,7 +61,10 @@ footer{display:flex;justify-content:space-between;gap:18px;padding:13px 0;margin
           <button class="primary wide draw-cta" id="draw" type="button"><span aria-hidden="true">✦</span><span>帮我抽一签</span><span aria-hidden="true">↗</span></button>
           <p class="caption" id="condition-note">轻任务可随处做，直接抽一签。</p>
         </div>
-        <section id="result" hidden aria-live="polite"></section>
+        <section id="result" hidden>
+          <button class="plain back" type="button" data-action="setup">‹ 调整条件</button>
+          <div id="result-content" aria-live="polite"></div>
+        </section>
         <section id="detail" hidden></section>
       </section>
     </div>
@@ -201,21 +204,24 @@ function draw() {
   geoVersion++;
   byId("geo").disabled = false;
   const available = pool();
-  const remaining = available.filter((item) => !seen.has(item.id));
-  const result = byId("result");
-  if (!remaining.length) {
-    const message = available.length ? "这一轮抽完了" : "目前没有合适的活动";
-    const hint = available.length ? "这组条件下的活动都看过了，可以重新抽一轮。" : "换个起点或时长，也可以直接抽一个轻任务。";
-    result.innerHTML = '<p class="kicker">抽签</p><h2 tabindex="-1">' + message + '</h2><p class="muted">' + hint + '</p><div class="action-row"><button class="secondary" data-action="setup">调整条件</button><button class="primary" data-action="' + (available.length ? "restart" : "short") + '">' + (available.length ? "重开一轮" : "抽个轻任务") + '</button></div>';
+  const result = byId("result-content");
+  if (!available.length) {
+    current = null;
+    result.innerHTML = '<p class="kicker">抽签</p><h2 tabindex="-1">目前没有合适的活动</h2><p class="muted">换个起点或时长，也可以直接抽一个轻任务。</p><button class="primary wide" data-action="short">抽个轻任务</button>';
     display("result");
     return;
+  }
+  let remaining = available.filter((item) => !seen.has(item.id));
+  if (!remaining.length) {
+    seen.clear();
+    remaining = available.length > 1 ? available.filter((item) => item.id !== current?.id) : available;
   }
   current = remaining[Math.floor(Math.random() * remaining.length)];
   seen.add(current.id);
   const item = current;
   const {parts,total} = estimated(item);
   const breakdown = item.place ? (item.days ? ["单程约 " + parts[0] + " 分钟",item.days.length + " 天行程卡"] : ["去程 " + parts[0] + " 分钟","活动 " + parts[1] + " 分钟","返程 " + parts[2] + " 分钟","缓冲 " + parts[3] + " 分钟"]) : [];
-  result.innerHTML = '<button class="plain back" data-action="setup">‹ 调整条件</button><p class="kicker">结果签</p><h2 tabindex="-1">今天就去……</h2><article class="ticket"><div class="ticket-top"><span>' + groups[group].label + '</span><span>预计 ' + minutesLabel(total) + '</span></div><h3>' + escape(item.title) + '</h3><p class="muted">'+ escape(item.copy) + '</p>' + (breakdown.length ? '<div class="times-breakdown">' + breakdown.map((text) => '<span>'+text+'</span>').join("") + '</div>' : '') + '</article><div class="action-row"><button class="secondary" data-action="redraw">再抽一次</button><button class="primary" data-action="detail">就去这个 ↗</button></div>';
+  result.innerHTML = '<p class="kicker">结果签</p><h2 tabindex="-1">今天就去……</h2><article class="ticket"><div class="ticket-top"><span>' + groups[group].label + '</span><span>预计 ' + minutesLabel(total) + '</span></div><h3>' + escape(item.title) + '</h3><p class="muted">'+ escape(item.copy) + '</p>' + (breakdown.length ? '<div class="times-breakdown">' + breakdown.map((text) => '<span>'+text+'</span>').join("") + '</div>' : '') + '</article><div class="action-row"><button class="secondary" data-action="redraw">再抽一次</button><button class="primary" data-action="detail">就去这个 ↗</button></div>';
   display("result",false);
   result.querySelector("h3").setAttribute("tabindex","-1");
   result.querySelector("h3").focus();
@@ -337,7 +343,6 @@ document.addEventListener("click",(event)=>{
   }
   switch(target.dataset.action) {
     case "setup": display("setup"); break;
-    case "restart": seen.clear(); draw(); break;
     case "short": pickGroup("short"); draw(); break;
     case "redraw": draw(); break;
     case "detail": openDetail(); break;
