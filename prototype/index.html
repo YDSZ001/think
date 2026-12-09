@@ -21,7 +21,7 @@ main{padding-top:12px}.workspace{display:grid;gap:12px}.hero{isolation:isolate;p
 footer{display:flex;justify-content:space-between;gap:18px;padding:13px 0;margin-top:14px;flex-wrap:wrap;border-top:1px solid var(--edge);color:var(--muted);font-size:11px}[hidden]{display:none!important}
 .ticket{margin:16px 0 14px;padding:18px;border-radius:16px;background:#ebefde;border:1px solid #dfe7d0;animation:reveal .32s ease-out}.ticket h3{font-size:25px;letter-spacing:-.06em;margin:6px 0}.ticket p{margin:6px 0 0}.ticket-top{display:flex;justify-content:space-between;gap:8px;color:#435942;font-size:12px;font-weight:750}.times-breakdown{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 0}.times-breakdown span{background:var(--white);border-radius:8px;padding:6px 8px;font-size:12px;color:#334c39}.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-row .primary:first-child:last-child{grid-column:1/-1}.back{align-self:start;margin:-7px 0 10px}.page-title{margin:9px 0 22px}.feed{display:grid;gap:10px}.feed .tile{padding:16px}.feed p{margin-bottom:0}.empty{padding:24px;border-radius:14px;background:#eef1e6;color:#4e634f;line-height:1.6}.subhead{font-size:15px;color:var(--green);margin:15px 0 8px}.map{position:relative;overflow:hidden;min-height:100px;margin:12px 0;background:repeating-linear-gradient(30deg,#e6eddb 0 26px,#f9f8ec 27px 33px,#e6eddb 34px 60px);border:1px solid #dce4d4;border-radius:12px;padding:10px;display:grid;align-items:center}.route{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:center;font-size:11px;color:var(--green)}.route span{border-radius:9px;background:white;padding:6px;min-width:0}.route i{flex:1;border-top:3px dotted #53764a}.record-form{display:grid;gap:9px}.record-duration{display:grid;gap:4px;color:var(--muted);font-size:12px}.duration-fields{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px}.record-form>label{font-size:12px;display:grid;gap:4px;color:var(--muted)}.record-form .checkbox{display:flex;flex-direction:row;gap:8px;align-items:center}.checkbox input{width:auto}.record-photo{width:54px;height:54px;object-fit:cover;border-radius:8px;margin-left:auto}.page-note{font-size:12px;color:var(--muted);margin:10px 0 0}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filter-row button{border:1px solid var(--edge);background:var(--white);border-radius:12px;padding:7px 10px;color:var(--green);font-size:13px}.filter-row button[aria-pressed=true]{background:var(--green);color:white}.community-page,.record-page{max-width:780px;margin:0 auto}
 @keyframes reveal{from{transform:translateY(7px) rotate(-1deg);opacity:.3}to{transform:none;opacity:1}}
-.tile-share{width:100%;text-align:left;color:var(--ink)}.tile-share:hover,.tile-share:focus-visible{background:#f0f3e7;border-color:#99ad8d}.tile-share:active{background:#e7eddb}.tile-copy{flex:1;min-width:0;overflow-wrap:anywhere}.tile-chevron{flex:none;color:#50684c;font-size:21px;line-height:1}.tile-share .tile-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tile-note{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px}.share-detail{margin-top:8px}.share-title{overflow-wrap:anywhere}.share-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.share-meta div{padding:10px 12px;background:#eef1e6;border-radius:11px;overflow-wrap:anywhere}.share-meta dt{font-size:12px;color:var(--muted);margin:0 0 3px}.share-meta dd{margin:0;font-size:15px;font-weight:700}.share-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin-bottom:0}.share-photo{display:block;width:100%;max-height:440px;object-fit:contain;background:#eef1e6;border-radius:14px;margin-top:14px}
+.tile-link{width:100%;text-align:left;color:var(--ink)}.tile-link:hover,.tile-link:focus-visible{background:#f0f3e7;border-color:#99ad8d}.tile-link:active{background:#e7eddb}.tile-copy{flex:1;min-width:0;overflow-wrap:anywhere}.tile-chevron{flex:none;color:#50684c;font-size:21px;line-height:1}.tile-link .tile-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tile-note{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px}.share-detail{margin-top:8px}.share-title{overflow-wrap:anywhere}.share-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.share-meta div{padding:10px 12px;background:#eef1e6;border-radius:11px;overflow-wrap:anywhere}.share-meta dt{font-size:12px;color:var(--muted);margin:0 0 3px}.share-meta dd{margin:0;font-size:15px;font-weight:700}.share-note{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin-bottom:0}.share-photo{display:block;width:100%;max-height:440px;object-fit:contain;background:#eef1e6;border-radius:14px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -80,10 +80,10 @@ footer{display:flex;justify-content:space-between;gap:18px;padding:13px 0;margin
     <div id="community-feed" class="feed"></div>
     <p class="page-note">社区包含示例分享。你新增的分享仅在此浏览器内可见。</p>
   </section>
-  <section id="share-page" hidden>
+  <section id="entry-page" hidden>
     <article class="paper share-detail">
-      <button class="plain back" type="button" data-action="back-share">‹ 返回</button>
-      <div id="share-content"></div>
+      <button class="plain back" type="button" data-action="back-entry">‹ 返回</button>
+      <div id="entry-content"></div>
     </article>
   </section>
   <section id="records-page" class="record-page" hidden>
@@ -275,7 +275,7 @@ let current = null;
 let geoVersion = 0;
 let recordPhoto = "";
 let currentPage = "draw";
-let shareReturn = null;
+let entryReturn = null;
 const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[char]);
 const minutesLabel = (number) => number >= 1440 ? Math.round(number / 1440) + " 天" : number + " 分钟";
 const durationUnits = {
@@ -450,19 +450,18 @@ function saveRecord(event) {
 function sharedEntries() {
   return [...records.filter((entry)=>entry.share),...examples];
 }
-function tile(entry, notes, clickable = false) {
+function tile(entry, notes) {
   const photo = safePhoto(entry.photo);
   const group = groups[entry.group];
-  const tag = clickable ? "button" : "article";
-  const attributes = clickable ? ' class="tile tile-share" type="button" data-share-id="'+escape(entry.id)+'"' : ' class="tile"';
   const meta = recordDurationLabel(entry) + ' · ' + (entry.date ? escape(entry.date) : group.label);
   const note = notes && entry.note ? '<span class="tile-note">'+escape(entry.note)+'</span>' : '';
   const thumbnail = notes && photo ? '<img class="record-photo" src="'+photo+'" alt="">' : '';
-  const chevron = clickable ? '<span class="tile-chevron" aria-hidden="true">›</span>' : '';
-  return '<'+tag+attributes+'><span class="emoji" aria-hidden="true">'+group.icon+'</span><span class="tile-copy"><strong>'+escape(entry.title)+'</strong><small>'+meta+'</small>'+note+'</span>'+thumbnail+chevron+'</'+tag+'>';
+  return '<button class="tile tile-link" type="button" data-entry-id="'+escape(entry.id)+'"><span class="emoji" aria-hidden="true">'+group.icon+'</span><span class="tile-copy"><strong>'+escape(entry.title)+'</strong><small>'+meta+'</small>'+note+'</span>'+thumbnail+'<span class="tile-chevron" aria-hidden="true">›</span></button>';
 }
-function openShare(button) {
-  const entry = sharedEntries().find((item)=>item.id === button.dataset.shareId);
+function openEntry(button) {
+  const fromRecords = currentPage === "records";
+  const entries = fromRecords ? records : sharedEntries();
+  const entry = entries.find((item)=>item.id === button.dataset.entryId);
   if (!entry) return;
   const activity = activities.find((item)=>item.id === entry.activity);
   const photo = safePhoto(entry.photo);
@@ -471,33 +470,33 @@ function openShare(button) {
   if (activity?.place) fields.push(["关联地点",activity.place]);
   const meta = fields.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+escape(value)+'</dd></div>').join("");
   const note = entry.note ? '<h3 class="subhead">活动记录</h3><p class="share-note">'+escape(entry.note)+'</p>' : '';
-  const picture = photo ? '<img class="share-photo" src="'+photo+'" alt="分享的活动照片">' : '';
-  byId("share-content").innerHTML = '<p class="kicker">'+(entry.share ? "我的分享" : "社区示例分享")+'</p><h2 class="share-title" tabindex="-1">'+escape(entry.title)+'</h2><dl class="share-meta">'+meta+'</dl>'+note+picture;
+  const picture = photo ? '<img class="share-photo" src="'+photo+'" alt="活动照片">' : '';
+  byId("entry-content").innerHTML = '<p class="kicker">'+(fromRecords ? "我的足迹" : entry.share ? "我的分享" : "社区示例分享")+'</p><h2 class="share-title" tabindex="-1">'+escape(entry.title)+'</h2><dl class="share-meta">'+meta+'</dl>'+note+picture;
   const scroller = byId("screen-scroll");
-  shareReturn = {button,scrollTop:scroller.scrollTop};
+  entryReturn = {button,scrollTop:scroller.scrollTop};
   byId(currentPage+"-page").hidden = true;
-  byId("share-page").hidden = false;
+  byId("entry-page").hidden = false;
   scroller.scrollTop = 0;
-  byId("share-content").querySelector("h2").focus({preventScroll:true});
+  byId("entry-content").querySelector("h2").focus({preventScroll:true});
 }
-function closeShare() {
-  if (!shareReturn) return;
-  byId("share-page").hidden = true;
-  byId("share-content").replaceChildren();
+function closeEntry() {
+  if (!entryReturn) return;
+  byId("entry-page").hidden = true;
+  byId("entry-content").replaceChildren();
   byId(currentPage+"-page").hidden = false;
-  byId("screen-scroll").scrollTop = shareReturn.scrollTop;
-  shareReturn.button.focus({preventScroll:true});
-  shareReturn = null;
+  byId("screen-scroll").scrollTop = entryReturn.scrollTop;
+  entryReturn.button.focus({preventScroll:true});
+  entryReturn = null;
 }
 function renderFeeds() {
   const sharing = sharedEntries();
-  byId("community-preview").innerHTML = sharing.slice(0,3).map((entry)=>tile(entry,false,true)).join("");
-  byId("community-feed").innerHTML = sharing.filter((entry)=>filter==="all" || entry.group===filter).map((entry)=>tile(entry,true,true)).join("") || '<p class="empty">这个类别还没有分享。</p>';
+  byId("community-preview").innerHTML = sharing.slice(0,3).map((entry)=>tile(entry,false)).join("");
+  byId("community-feed").innerHTML = sharing.filter((entry)=>filter==="all" || entry.group===filter).map((entry)=>tile(entry,true)).join("") || '<p class="empty">这个类别还没有分享。</p>';
   byId("records-feed").innerHTML = records.map((entry)=>tile(entry,true)).join("") || '<div class="empty">完成一次活动后，你可以把照片和实际用时留在这里。<br><button class="plain" type="button" data-page="draw">去抽一签 ↗</button></div>';
   byId("filters").innerHTML = [["all","全部"],...Object.entries(groups).map(([id,item])=>[id,item.label])].map(([id,label])=>'<button type="button" data-filter="'+id+'" aria-pressed="'+(id===filter)+'">'+label+'</button>').join("");
 }
 function changePage(page) {
-  if (shareReturn) closeShare();
+  if (entryReturn) closeEntry();
   currentPage = page;
   ["draw","community","records"].forEach((name)=> { byId(name+"-page").hidden=name!==currentPage; });
   all("nav [data-page]").forEach((button)=>{
@@ -531,7 +530,7 @@ function geo() {
 document.addEventListener("click",(event)=>{
   const target = event.target.closest("button");
   if (!target) return;
-  if (target.dataset.shareId) { openShare(target); return; }
+  if (target.dataset.entryId) { openEntry(target); return; }
   if (target.dataset.page) { changePage(target.dataset.page); return; }
   if (target.dataset.time && target.dataset.time !== group) { pickGroup(target.dataset.time); return; }
   if (target.dataset.filter) {
@@ -541,7 +540,7 @@ document.addEventListener("click",(event)=>{
     return;
   }
   switch(target.dataset.action) {
-    case "back-share": closeShare(); break;
+    case "back-entry": closeEntry(); break;
     case "setup": display("setup"); break;
     case "short": pickGroup("short"); draw(); break;
     case "redraw": draw(); break;
